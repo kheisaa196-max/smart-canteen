@@ -192,5 +192,5 @@ Semua endpoint menggunakan awalan `/api`. Endpoint dengan simbol 🔒 wajib meny
 
 ---
 <div align="center">
-  <i>Dibuat dengan penuh semangat untuk Ujian/Proyek Akhir Backend Development 🚀</i>
+  <i>Dikembangkan untuk mendigitalisasi operasional kantin dan mendukung efisiensi transaksi di lingkungan institusi Indonesia 🇮🇩</i>
 </div>
