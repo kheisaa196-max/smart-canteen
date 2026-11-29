@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🍔 SmartCanteen Backend API
+#  SmartCanteen Backend API
 *Sistem Backend Kantin Digital & Manajemen Pesanan Berbasis RESTful*
 
 [![NestJS](https://img.shields.io/badge/NestJS-11-E0234E?logo=nestjs&logoColor=white)](https://nestjs.com)
@@ -13,7 +13,7 @@
 
 ---
 
-## 💡 Tentang Proyek Ini
+##  Tentang Proyek Ini
 
 **SmartCanteen API** adalah proyek *backend* yang saya bangun untuk menyelesaikan masalah klasik di kantin sekolah: antrean yang terlalu panjang dan pencatatan transaksi yang masih manual. 
 
@@ -21,7 +21,7 @@ Sistem ini dirancang menggunakan arsitektur modular dari **NestJS**, menggunakan
 
 ---
 
-## ⚙️ Tech Stack
+##  Tech Stack
 
 Di bawah ini adalah teknologi utama yang saya gunakan dalam pengembangan *backend* ini:
 * **Framework:** NestJS (Node.js framework dengan arsitektur modular)
@@ -46,7 +46,7 @@ Struktur kode saya bagi berdasarkan *domain-driven design* agar mudah dibaca dan
 
 ---
 
-## 🔄 Alur Kerja Sistem (System Flowchart)
+##  Alur Kerja Sistem (System Flowchart)
 
 ```mermaid
 graph TD
@@ -77,7 +77,7 @@ graph TD
 
 ---
 
-## 📊 Skema Relasi Database (ERD)
+##  Skema Relasi Database (ERD)
 
 ```mermaid
 erDiagram
@@ -110,7 +110,7 @@ erDiagram
 
 ---
 
-## 🗂️ Struktur Direktori
+##  Struktur Direktori
 
 ```text
 smart-canteen/
@@ -130,7 +130,7 @@ smart-canteen/
 
 ---
 
-## 🚀 Cara Menjalankan Proyek (Installation)
+##  Cara Menjalankan Proyek (Installation)
 
 Ikuti langkah-langkah ini jika ingin menjalankan kodenya di komputer lokal:
 
@@ -164,7 +164,7 @@ Ikuti langkah-langkah ini jika ingin menjalankan kodenya di komputer lokal:
 
 ---
 
-## 📚 Daftar Endpoint API
+##  Daftar Endpoint API
 
 Semua endpoint menggunakan awalan `/api`. Endpoint dengan simbol 🔒 wajib menyertakan token JWT di header (`Authorization: Bearer <token>`).
 
@@ -182,10 +182,10 @@ Semua endpoint menggunakan awalan `/api`. Endpoint dengan simbol 🔒 wajib meny
 
 ---
 
-## 🧪 Cara Pengujian di Swagger UI
+##  Cara Pengujian di Swagger UI
 
 1. Nyalakan server (`npm run start:dev`), lalu buka browser ke:
-   👉 `http://localhost:3000/api`
+   `http://localhost:3000/api`
 2. Lakukan registrasi via **`POST /api/users/register`** atau langsung login via **`POST /api/auth/login`** untuk mengambil token.
 3. Klik tombol **Authorize** di pojok kanan atas Swagger, lalu masukkan token dengan format: `Bearer <token_kamu>`.
 4. Sekarang kamu bisa bebas menguji endpoint seperti menambah menu atau membuat pesanan secara interaktif!
