@@ -33,7 +33,7 @@
 
 1. **Digital Order Management Engine**: Menyediakan API terstruktur agar pengguna dapat memesan makanan secara mandiri, mengurangi antrean fisik, dan memantau status pesanan secara *real-time*.
 2. **Dynamic Menu Inventory System**: Memungkinkan pengelolaan katalog menu makanan dan minuman secara dinamis (tambah, ubah, hapus, dan lihat menu) yang terintegrasi langsung dengan basis data.
-3. **Secure Authentication & Authorization**: Menerapkan proteksi endpoint menggunakan *JSON Web Token (JWT)* dan sistem peran (*Role-Based Access Control*) untuk membedakan hak akses antara admin kantin dan pembeli.
+3. **Secure Authentication & Authorization**: Menerapkan proteksi endpoint menggunakan *JSON Web Token (JWT)* dan sistem peran (*Role-Based Access Control*) untuk membedakan hak akses.
 4. **Interactive API Documentation**: Menyediakan dokumentasi pengujian otomatis dan interaktif menggunakan Swagger UI agar pengujian endpoint menjadi lebih mudah dan transparan.
 
 ---
@@ -69,6 +69,7 @@ Setiap folder di dalam `src/` dipisahkan berdasarkan domain bisnis agar mudah di
   - `src/database`: Mengatur konfigurasi koneksi TypeORM ke PostgreSQL Supabase.
 
 ---
+
 ## 🔄 Alur Kerja Sistem (System Flowchart)
 
 ```mermaid
@@ -96,8 +97,13 @@ graph TD
     OrderMod --> DB
 
     DB -->|"JSON Response / Status 200/201"| Client
-🗂️ Skema Relasi Database (ERD)
-Cuplikan kode
+```
+
+---
+
+## 🗂️ Skema Relasi Database (ERD)
+
+```mermaid
 erDiagram
     USERS ||--o{ ORDERS : "melakukan"
     MENU ||--o{ ORDERS : "dipesan_dalam"
@@ -124,34 +130,13 @@ erDiagram
         string status
         timestamp createdAt
     }
+```
 
-erDiagram
-    USERS ||--o{ ORDERS : "melakukan"
-    MENU ||--o{ ORDERS : "dipesan_dalam"
+---
 
-    USERS {
-        int id PK
-        string email
-        string password
-        string role
-        timestamp createdAt
-    }
-    MENU {
-        int id PK
-        string category
-        string name
-        decimal price
-        string description
-        timestamp createdAt
-    }
-    ORDERS {
-        int id PK
-        int userId FK
-        int menuId FK
-        string status
-        timestamp createdAt
-    }
+## 📁 Struktur Direktori Proyek
 
+```text
 smart-canteen/
 ├── src/
 │   ├── auth/                  # Modul login, JwtStrategy & JwtAuthGuard
@@ -166,80 +151,106 @@ smart-canteen/
 ├── .gitignore                 # Daftar file/folder yang diabaikan Git
 ├── package.json               # Daftar dependensi dan skrip NPM
 └── tsconfig.json              # Konfigurasi compiler TypeScript
+```
+
 ---
-⚙️ Cara Instalasi & Menjalankan Server (Installation)
-Clone Repositori
 
-Bash
-git clone [https://github.com/kheisaa196-max/smart-canteen.git](https://github.com/kheisaa196-max/smart-canteen.git)
-cd smart-canteen
-Install Dependensi
+## Prasyarat / Kebutuhan Sistem (Requirements)
 
-Bash
-npm install
-Konfigurasi Environment Variables
-Buat berkas .env pada direktori root proyek dan sesuaikan dengan kredensial database Supabase serta secret JWT Anda:
+Sebelum menjalankan backend secara lokal, pastikan lingkungan pengembangan Anda memenuhi spesifikasi berikut:
 
-Cuplikan kode
-PORT=3000
-DB_HOST=db.xxxx.supabase.co
-DB_PORT=5432
-DB_USER=postgres
-DB_PASSWORD=password_supabase_kamu
-DB_NAME=postgres
-JWT_SECRET=super_secret_jwt_smart_canteen
-JWT_EXPIRES_IN=7d
-Jalankan Server
+- **Node.js**: Versi `18.x` atau `20.x+`
+- **Package Manager**: `npm` (v9.x+)
+- **Database**: Instance PostgreSQL aktif (direkomendasikan menggunakan **Supabase** dengan *Connection Pooler URL*)
+- **Akses Internet**: Diperlukan untuk koneksi ke database Supabase
 
-Bash
-# Mode development (dengan auto-reload saat kode diubah)
-npm run start:dev
+---
 
-# Build & jalankan mode produksi
-npm run build
-npm run start:prod
-Verifikasi Server Berjalan
-Setelah server menyala tanpa error, akses dokumentasi interaktif Swagger di browser:
+## ⚙️ Cara Instalasi & Menjalankan Server (Installation)
 
-Plaintext
-http://localhost:3000/api
-📚 Dokumentasi & Daftar Endpoint API
-Semua endpoint menggunakan prefix global /api. Endpoint bertanda 🔒 membutuhkan header Authorization: Bearer <access_token>.
+1. **Clone Repositori**
+   ```bash
+   git clone [https://github.com/kheisaa196-max/smart-canteen.git](https://github.com/kheisaa196-max/smart-canteen.git)
+   cd smart-canteen
+   ```
 
-Modul	Method	Endpoint	Akses	Deskripsi
-Auth	POST	/api/auth/login	Publik	Masuk ke sistem dan mendapatkan token JWT
-Users	POST	/api/users/register	Publik	Mendaftarkan akun pengguna baru
-Menu	GET	/api/menu	Publik	Menampilkan seluruh daftar menu makanan/minuman
-Menu	POST	/api/menu	🔒 Login	Menambahkan menu baru ke katalog (Admin)
-Menu	PATCH	/api/menu/:id	🔒 Login	Memperbarui data menu berdasarkan ID (Admin)
-Menu	DELETE	/api/menu/:id	🔒 Login	Menghapus menu dari katalog berdasarkan ID (Admin)
-Orders	POST	/api/orders	🔒 Login	Membuat transaksi pesanan baru
-Orders	GET	/api/orders/my-orders	🔒 Login	Menampilkan riwayat pesanan pengguna yang sedang login
-Orders	PATCH	/api/orders/:id/status	🔒 Login	Memperbarui status siklus pesanan
-🧪 Panduan Pengujian di Swagger UI
-Buka http://localhost:3000/api di browser setelah server berjalan.
+2. **Install Dependensi**
+   ```bash
+   npm install
+   ```
 
-Jalankan POST /api/users/register untuk membuat akun baru, lalu lakukan POST /api/auth/login untuk mengambil string access_token dari respons JSON.
+3. **Konfigurasi Environment Variables**
+   Buat berkas `.env` pada direktori root proyek dan sesuaikan dengan kredensial database Supabase serta secret JWT Anda:
+   ```env
+   PORT=3000
+   DB_HOST=db.xxxx.supabase.co
+   DB_PORT=5432
+   DB_USER=postgres
+   DB_PASSWORD=password_supabase_kamu
+   DB_NAME=postgres
+   JWT_SECRET=super_secret_jwt_smart_canteen
+   JWT_EXPIRES_IN=7d
+   ```
 
-Klik tombol Authorize (ikon gembok di kanan atas Swagger), masukkan token dengan format Bearer <access_token>, lalu klik Authorize.
+4. **Jalankan Server**
+   ```bash
+   # Mode development (dengan auto-reload saat kode diubah)
+   npm run start:dev
 
-Uji fitur utama secara interaktif:
+   # Build & jalankan mode produksi
+   npm run build
+   npm run start:prod
+   ```
 
-Menambah menu: POST /api/menu
+5. **Verifikasi Server Berjalan**
+   Setelah server menyala tanpa error, akses dokumentasi interaktif Swagger di browser:
+   ```text
+   http://localhost:3000/api
+   ```
 
-Membuat pesanan: POST /api/orders
+---
 
-Melihat riwayat: GET /api/orders/my-orders
+## 📚 Dokumentasi & Daftar Endpoint API
 
-🤝 Kontribusi (Contributing)
-Kontribusi untuk pengembangan SmartCanteen API sangat terbuka:
+Semua endpoint menggunakan prefix global `/api`. Endpoint bertanda 🔒 membutuhkan header `Authorization: Bearer <access_token>`.
 
-Fork repositori ini.
+| Modul | Method | Endpoint | Akses | Deskripsi |
+| :--- | :--- | :--- | :--- | :--- |
+| **Auth** | `POST` | `/api/auth/login` | Publik | Masuk ke sistem dan mendapatkan token JWT |
+| **Users** | `POST` | `/api/users/register` | Publik | Mendaftarkan akun pengguna baru |
+| **Menu** | `GET` | `/api/menu` | Publik | Menampilkan seluruh daftar menu makanan/minuman |
+| **Menu** | `POST` | `/api/menu` | 🔒 Login | Menambahkan menu baru ke katalog (Admin) |
+| **Menu** | `PATCH` | `/api/menu/:id` | 🔒 Login | Memperbarui data menu berdasarkan ID (Admin) |
+| **Menu** | `DELETE` | `/api/menu/:id` | 🔒 Login | Menghapus menu dari katalog berdasarkan ID (Admin) |
+| **Orders** | `POST` | `/api/orders` | 🔒 Login | Membuat transaksi pesanan baru |
+| **Orders** | `GET` | `/api/orders/my-orders` | 🔒 Login | Menampilkan riwayat pesanan pengguna yang sedang login |
+| **Orders** | `PATCH` | `/api/orders/:id/status` | 🔒 Login | Memperbarui status siklus pesanan |
 
-Buat feature branch baru (git checkout -b feature/NamaFitur).
+---
 
-Simpan perubahan Anda (git commit -m "Menambahkan fitur baru").
+## 🧪 Panduan Pengujian di Swagger UI
 
-Push ke branch tersebut (git push origin feature/NamaFitur).
+1. Buka `http://localhost:3000/api` di browser setelah server berjalan.
+2. Jalankan **`POST /api/users/register`** untuk membuat akun baru, lalu lakukan **`POST /api/auth/login`** untuk mengambil string `access_token` dari respons JSON.
+3. Klik tombol **Authorize** (ikon gembok di kanan atas Swagger), masukkan token dengan format `Bearer <access_token>`, lalu klik **Authorize**.
+4. Uji fitur utama secara interaktif:
+   - Menambah menu: **`POST /api/menu`**
+   - Membuat pesanan: **`POST /api/orders`**
+   - Melihat riwayat: **`GET /api/orders/my-orders`**
 
-Buat Pull Request baru menuju branch main.
+---
+
+## 🤝 Kontribusi (Contributing)
+
+Kontribusi untuk pengembangan **SmartCanteen API** sangat terbuka:
+
+1. Fork repositori ini.
+2. Buat *feature branch* baru (`git checkout -b feature/NamaFitur`).
+3. Simpan perubahan Anda (`git commit -m "Menambahkan fitur baru"`).
+4. Push ke branch tersebut (`git push origin feature/NamaFitur`).
+5. Buat **Pull Request** baru menuju branch `main`.
+
+---
+<div align="center">
+  <i>Dikembangkan sebagai Backend Service untuk Ekosistem Kantin Digital Modern 🇮🇩</i>
+</div>
