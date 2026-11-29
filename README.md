@@ -124,8 +124,34 @@ erDiagram
         string status
         timestamp createdAt
     }
-📁 Struktur Direktori Proyek
-Plaintext
+
+erDiagram
+    USERS ||--o{ ORDERS : "melakukan"
+    MENU ||--o{ ORDERS : "dipesan_dalam"
+
+    USERS {
+        int id PK
+        string email
+        string password
+        string role
+        timestamp createdAt
+    }
+    MENU {
+        int id PK
+        string category
+        string name
+        decimal price
+        string description
+        timestamp createdAt
+    }
+    ORDERS {
+        int id PK
+        int userId FK
+        int menuId FK
+        string status
+        timestamp createdAt
+    }
+
 smart-canteen/
 ├── src/
 │   ├── auth/                  # Modul login, JwtStrategy & JwtAuthGuard
@@ -140,6 +166,7 @@ smart-canteen/
 ├── .gitignore                 # Daftar file/folder yang diabaikan Git
 ├── package.json               # Daftar dependensi dan skrip NPM
 └── tsconfig.json              # Konfigurasi compiler TypeScript
+---
 ⚙️ Cara Instalasi & Menjalankan Server (Installation)
 Clone Repositori
 
