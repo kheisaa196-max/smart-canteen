@@ -33,7 +33,7 @@ Di bawah ini adalah teknologi utama yang saya gunakan dalam pengembangan *backen
 
 ---
 
-## 📂 Arsitektur & Penjelasan Modul (`src/`)
+##  Arsitektur & Penjelasan Modul (`src/`)
 
 Struktur kode saya bagi berdasarkan *domain-driven design* agar mudah dibaca dan dikembangkan:
 
