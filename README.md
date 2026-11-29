@@ -69,7 +69,6 @@ Setiap folder di dalam `src/` dipisahkan berdasarkan domain bisnis agar mudah di
   - `src/database`: Mengatur konfigurasi koneksi TypeORM ke PostgreSQL Supabase.
 
 ---
-
 ## 🔄 Alur Kerja Sistem (System Flowchart)
 
 ```mermaid
@@ -97,7 +96,6 @@ graph TD
     OrderMod --> DB
 
     DB -->|"JSON Response / Status 200/201"| Client
-
 🗂️ Skema Relasi Database (ERD)
 Cuplikan kode
 erDiagram
@@ -126,8 +124,7 @@ erDiagram
         string status
         timestamp createdAt
     }
-
-Struktur Direktori Proyek
+📁 Struktur Direktori Proyek
 Plaintext
 smart-canteen/
 ├── src/
@@ -143,7 +140,6 @@ smart-canteen/
 ├── .gitignore                 # Daftar file/folder yang diabaikan Git
 ├── package.json               # Daftar dependensi dan skrip NPM
 └── tsconfig.json              # Konfigurasi compiler TypeScript
-
 ⚙️ Cara Instalasi & Menjalankan Server (Installation)
 Clone Repositori
 
@@ -180,7 +176,6 @@ Setelah server menyala tanpa error, akses dokumentasi interaktif Swagger di brow
 
 Plaintext
 http://localhost:3000/api
-
 📚 Dokumentasi & Daftar Endpoint API
 Semua endpoint menggunakan prefix global /api. Endpoint bertanda 🔒 membutuhkan header Authorization: Bearer <access_token>.
 
